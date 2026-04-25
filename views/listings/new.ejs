@@ -1,0 +1,88 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="form-container">
+  <h2>✨ Share Your Place</h2>
+  <p style="color: var(--gray); margin-bottom: 30px; margin-top: -20px;">
+    List your space and welcome guests from around the world.
+  </p>
+
+  <form action="/listings" method="POST">
+
+    <div class="mb-3">
+      <label for="title" class="form-label">Title</label>
+      <input
+        type="text"
+        name="listing[title]"
+        id="title"
+        class="form-control"
+        placeholder="e.g. Cozy Beach House in Goa"
+        required
+      />
+    </div>
+
+    <div class="mb-3">
+      <label for="description" class="form-label">Description</label>
+      <textarea
+        name="listing[description]"
+        id="description"
+        class="form-control"
+        rows="4"
+        placeholder="Tell guests what makes your place special..."
+      ></textarea>
+    </div>
+
+    <div class="mb-3">
+      <label for="image" class="form-label">Image URL</label>
+      <input
+        type="text"
+        name="listing[image][url]"
+        id="image"
+        class="form-control"
+        placeholder="https://example.com/your-image.jpg"
+      />
+      <small class="text-muted">Leave empty for a default image</small>
+    </div>
+
+    <div class="row">
+      <div class="col-md-4 mb-3">
+        <label for="price" class="form-label">Price (₹ / night)</label>
+        <input
+          type="number"
+          name="listing[price]"
+          id="price"
+          class="form-control"
+          placeholder="1500"
+          min="0"
+          required
+        />
+      </div>
+      <div class="col-md-4 mb-3">
+        <label for="location" class="form-label">Location</label>
+        <input
+          type="text"
+          name="listing[location]"
+          id="location"
+          class="form-control"
+          placeholder="Mumbai"
+          required
+        />
+      </div>
+      <div class="col-md-4 mb-3">
+        <label for="country" class="form-label">Country</label>
+        <input
+          type="text"
+          name="listing[country]"
+          id="country"
+          class="form-control"
+          placeholder="India"
+          required
+        />
+      </div>
+    </div>
+
+    <button type="submit" class="btn-submit">
+      <i class="fa-solid fa-paper-plane"></i> Publish Listing
+    </button>
+
+  </form>
+</div>

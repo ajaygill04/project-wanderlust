@@ -1,0 +1,73 @@
+<% layout("/layouts/boilerplate") %>
+
+<!-- Hero Section -->
+<div class="hero-section">
+  <div class="container">
+    <h1>🌍 Discover Amazing Places</h1>
+    <p>Find unique stays and experiences around the world</p>
+  </div>
+</div>
+
+<!-- Listings -->
+<div class="listings-container">
+
+  <% if (allListings.length === 0) { %>
+    <div class="empty-state">
+      <img
+        src="https://cdn-icons-png.flaticon.com/512/7486/7486744.png"
+        alt="No listings"
+      />
+      <h3>No places found</h3>
+      <p>Be the first to share an amazing place!</p>
+      <a href="/listings/new" class="btn-add-first">
+        <i class="fa-solid fa-plus"></i> Add a Place
+      </a>
+    </div>
+
+  <% } else { %>
+
+    <h2 class="section-title">Popular Stays</h2>
+
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
+      <% for (let listing of allListings) { %>
+        <div class="col">
+          <a href="/listings/<%= listing._id %>">
+            <div class="listing-card">
+              <div class="card-img-container">
+                <img
+                  src="<%= listing.image.url %>"
+                  class="card-img-top"
+                  alt="<%= listing.title %>"
+                  onerror="this.src='https://plus.unsplash.com/premium_photo-1661964071706-fb5681a5b731?q=80&w=1000'"
+                />
+                <button class="wishlist-btn" onclick="event.preventDefault();">
+                  <i class="fa-regular fa-heart"></i>
+                </button>
+              </div>
+
+              <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start">
+                  <h5 class="card-title"><%= listing.title %></h5>
+                  <div class="rating">
+                    <i class="fa-solid fa-star"></i>
+                    <%= (Math.random() * (5 - 4.2) + 4.2).toFixed(1) %>
+                  </div>
+                </div>
+                <p class="card-location">
+                  <i class="fa-solid fa-location-dot"></i>
+                  <%= listing.location %>, <%= listing.country %>
+                </p>
+                <p class="card-price">
+                  <strong>₹<%= listing.price.toLocaleString("en-IN") %></strong>
+                  <span> / night</span>
+                </p>
+              </div>
+            </div>
+          </a>
+        </div>
+      <% } %>
+    </div>
+
+  <% } %>
+
+</div>

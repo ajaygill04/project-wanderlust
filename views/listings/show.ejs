@@ -1,0 +1,68 @@
+<% layout("/layouts/boilerplate") %>
+
+<%
+  let imageUrl = "https://images.pexels.com/photos/106399/pexels-photo-106399.jpeg?auto=compress&w=800";
+  if (listing.image) {
+    if (typeof listing.image === "string") {
+      imageUrl = listing.image;
+    } else if (listing.image.url) {
+      imageUrl = listing.image.url;
+    }
+  }
+%>
+
+<div class="show-page">
+  <a href="/listings" class="btn-back">
+    <i class="fa-solid fa-arrow-left"></i> Back to listings
+  </a>
+
+  <img
+    src="<%= imageUrl %>"
+    class="show-image"
+    alt="<%= listing.title %>"
+    onerror="this.src='https://images.pexels.com/photos/106399/pexels-photo-106399.jpeg?auto=compress&w=800'"
+  />
+
+  <h1 class="show-title"><%= listing.title %></h1>
+
+  <p class="show-description">
+    <%= listing.description ? listing.description : "A wonderful place to stay." %>
+  </p>
+
+  <div class="show-info">
+    <div class="info-item">
+      <i class="fa-solid fa-location-dot"></i>
+      <span><strong><%= listing.location %></strong>, <%= listing.country %></span>
+    </div>
+    <div class="info-item">
+      <i class="fa-solid fa-star"></i>
+      <span><strong><%= (Math.random() * (5 - 4.2) + 4.2).toFixed(1) %></strong> rating</span>
+    </div>
+    <% if (listing.owner && listing.owner.username) { %>
+      <div class="info-item">
+        <i class="fa-solid fa-user"></i>
+        <span>Hosted by <strong><%= listing.owner.username %></strong></span>
+      </div>
+    <% } %>
+  </div>
+
+  <div class="price-tag">
+    <i class="fa-solid fa-indian-rupee-sign"></i>
+    <%= listing.price.toLocaleString("en-IN") %> / night
+  </div>
+
+  <!-- Only owner can Edit/Delete -->
+  <% if (currUser && listing.owner && currUser._id.toString() === listing.owner._id.toString()) { %>
+    <div class="show-actions">
+      <a href="/listings/<%= listing._id %>/edit" class="btn-edit">
+        <i class="fa-solid fa-pen-to-square"></i> Edit Listing
+      </a>
+
+      <form action="/listings/<%= listing._id %>?_method=DELETE" method="POST">
+        <button class="btn-delete">
+          <i class="fa-solid fa-trash-can"></i> Delete Listing
+        </button>
+      </form>
+    </div>
+  <% } %>
+</div>

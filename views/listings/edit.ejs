@@ -1,0 +1,103 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="form-container">
+  <h2>✏️ Edit Your Listing</h2>
+  <p style="color: var(--gray); margin-bottom: 30px; margin-top: -20px;">
+    Update the details of your place below.
+  </p>
+
+  <!-- Current Image Preview -->
+  <div class="mb-4">
+    <img
+      src="<%= listing.image.url %>"
+      alt="Current Image"
+      style="width: 100%; height: 250px; object-fit: cover; border-radius: 16px;"
+      onerror="this.src='https://plus.unsplash.com/premium_photo-1661964071706-fb5681a5b731?q=80&w=1000'"
+    />
+    <small class="text-muted d-block mt-2">Current image preview</small>
+  </div>
+
+  <form action="/listings/<%= listing._id %>?_method=PUT" method="POST">
+
+    <div class="mb-3">
+      <label for="title" class="form-label">Title</label>
+      <input
+        type="text"
+        name="listing[title]"
+        id="title"
+        class="form-control"
+        value="<%= listing.title %>"
+        required
+      />
+    </div>
+
+    <div class="mb-3">
+      <label for="description" class="form-label">Description</label>
+      <textarea
+        name="listing[description]"
+        id="description"
+        class="form-control"
+        rows="4"
+      ><%= listing.description %></textarea>
+    </div>
+
+    <div class="mb-3">
+      <label for="image" class="form-label">New Image URL</label>
+      <input
+        type="text"
+        name="listing[image][url]"
+        id="image"
+        class="form-control"
+        value="<%= listing.image.url %>"
+      />
+      <small class="text-muted">Paste a new image URL to change the image</small>
+    </div>
+
+    <div class="row">
+      <div class="col-md-4 mb-3">
+        <label for="price" class="form-label">Price (₹ / night)</label>
+        <input
+          type="number"
+          name="listing[price]"
+          id="price"
+          class="form-control"
+          value="<%= listing.price %>"
+          min="0"
+          required
+        />
+      </div>
+      <div class="col-md-4 mb-3">
+        <label for="location" class="form-label">Location</label>
+        <input
+          type="text"
+          name="listing[location]"
+          id="location"
+          class="form-control"
+          value="<%= listing.location %>"
+          required
+        />
+      </div>
+      <div class="col-md-4 mb-3">
+        <label for="country" class="form-label">Country</label>
+        <input
+          type="text"
+          name="listing[country]"
+          id="country"
+          class="form-control"
+          value="<%= listing.country %>"
+          required
+        />
+      </div>
+    </div>
+
+    <div class="d-flex gap-3">
+      <button type="submit" class="btn-submit" style="flex: 2;">
+        <i class="fa-solid fa-check"></i> Update Listing
+      </button>
+      <a href="/listings/<%= listing._id %>" class="btn-cancel" style="flex: 1; display: flex; align-items: center; justify-content: center;">
+        Cancel
+      </a>
+    </div>
+
+  </form>
+</div>
